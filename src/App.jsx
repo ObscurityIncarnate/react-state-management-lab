@@ -1,7 +1,7 @@
 // src/App.jsx
 
 import { useState } from "react";
-
+import './App.css'
 const App = () => {
   const [team, setTeam] = useState([]);
   const [money, setMoney] = useState(100);
@@ -127,40 +127,40 @@ const App = () => {
     <h3>Team</h3>
     {team.length==0?
     <p>Pick Some team members</p> : 
-    <div>
+    <ul>
       { 
-        
         team.map(fighter =>{
-            return <div key={fighter.id}>
-              <img src={fighter.img} alt="" />
-              <p>{fighter.name}</p>
-              <p>Price: {fighter.price}</p>
-              <p>Strength: {fighter.strength}</p>
-              <p>Agility: {fighter.agility}</p>
-              <button  onClick={()=>handleRemoveFighter(fighter)}>Remove</button>
-            </div>
-          })
+          return (
+              <li key={fighter.id}>
+                <img src={fighter.img} alt="" />
+                <p>{fighter.name}</p>
+                <p>Price: {fighter.price}</p>
+                <p>Strength: {fighter.strength}</p>
+                <p>Agility: {fighter.agility}</p>
+                <button  onClick={()=>handleRemoveFighter(fighter)}>Remove</button>
+              </li>
+          )
+        })
       }
-    </div>
+    </ul>
     }
     
     <h3>Fighters</h3>
     <ul>
-
-    </ul>
       {
-        zombieFighters.map(fighter =>{
-          return <div key={fighter.id}>
+        zombieFighters.length==0?<p>No zombie fighters</p>:zombieFighters.map(fighter =>{
+          return (
+          <li key={fighter.id}>
             <img src={fighter.img} alt="" />
             <p>{fighter.name}</p>
             <p>Price: {fighter.price}</p>
             <p>Strength: {fighter.strength}</p>
             <p>Agility: {fighter.agility}</p>
             <button  onClick={()=>handleAddFighter(fighter)}>Add</button>
-          </div>
+          </li>)
         })
       }
-    
+    </ul>
         
 
 
