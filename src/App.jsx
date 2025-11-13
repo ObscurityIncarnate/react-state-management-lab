@@ -98,8 +98,7 @@ const App = () => {
     if(fighter.price < money){
       const currentTeam =  [...team, fighter]
       setTeam(currentTeam);
-      const remainingFighters = [...zombieFighters];
-      remainingFighters.splice(remainingFighters.findIndex(zombie=> zombie==fighter), 1);
+      const remainingFighters = zombieFighters.filter(zombie=> zombie!==fighter);
       setZombieFighters(remainingFighters);
       setMoney(money-fighter.price)
       totalStrength+=fighter.strength;
