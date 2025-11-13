@@ -92,13 +92,14 @@ const App = () => {
 
 
   ) 
-  let totalStrength = 0;
-  let totalAgility = 0
+  let totalStrength = team.reduce((accumulator, member)=> member.strength+ accumulator, 0);
+  let totalAgility = team.reduce((accumulator, member)=> member.agility+ accumulator, 0);
   const handleAddFighter =  (fighter)=>{
-    if(fighter.price < money){
+    if(fighter.price <= money){
       const currentTeam =  [...team, fighter]
       setTeam(currentTeam);
-      const remainingFighters = zombieFighters.filter(zombie=> zombie!==fighter);
+      const remainingFighters =zombieFighters.filter(zombie=> zombie!==fighter);
+      console.log(remainingFighters)
       setZombieFighters(remainingFighters);
       setMoney(money-fighter.price)
       totalStrength+=fighter.strength;
@@ -106,15 +107,14 @@ const App = () => {
     }
     
   }
-  const handleRemoveFighter =  (fighter)=>{
-      setZombieFighters([...zombieFighters, fighter]);
-      const remainingTeam = [...team];
-      remainingTeam.splice(remainingTeam.findIndex(member=> member==fighter), 1);
+  const handleRemoveFighter =  (clickedFighter)=>{
+      setZombieFighters([...zombieFighters, clickedFighter]);
+      const remainingTeam =  team.filter(fighter=> fighter!==clickedFighter);
       console.log(remainingTeam)
       setTeam(remainingTeam);
-      setMoney(money+fighter.price)
-      totalStrength-=fighter.strength;
-      totalAgility-=fighter.agility;
+      setMoney(money+clickedFighter.price)
+      totalStrength-=clickedFighter.strength;
+      totalAgility-=clickedFighter.agility;
   }
  
   return (
@@ -122,8 +122,8 @@ const App = () => {
   <>
     <h1>Zombie Fighters</h1>
     <h3>Money: {money}</h3>
-    <h3>Team Strength: {team.reduce((accumulator, member)=> member.strength+ accumulator, 0)}</h3>
-    <h3>Team Agility: {team.reduce((accumulator, member)=> member.agility+ accumulator, 0)}</h3>
+    <h3>Team Strength: {totalStrength}</h3>
+    <h3>Team Agility: {totalAgility}</h3>
     <h3>Team</h3>
     {team.length==0?
     <p>Pick Some team members</p> : 
@@ -150,7 +150,7 @@ const App = () => {
             <Fighters 
             key={fighter.id} 
             fighter={fighter}>
-              <button  onClick={()=>handleAddFighter(fighter)}>Add</button>
+              <button disabled={money<fighter.price} onClick={()=>handleAddFighter(fighter)}>Add</button>
             </Fighters>
 
           )
