@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import './App.css'
+import Fighters from "./components/Fighter";
 const App = () => {
   const [team, setTeam] = useState([]);
   const [money, setMoney] = useState(100);
@@ -131,14 +132,11 @@ const App = () => {
       { 
         team.map(fighter =>{
           return (
-              <li key={fighter.id}>
-                <img src={fighter.img} alt="" />
-                <p>{fighter.name}</p>
-                <p>Price: {fighter.price}</p>
-                <p>Strength: {fighter.strength}</p>
-                <p>Agility: {fighter.agility}</p>
+            <Fighters 
+            key={fighter.id} 
+            fighter={fighter}>
                 <button  onClick={()=>handleRemoveFighter(fighter)}>Remove</button>
-              </li>
+            </Fighters>
           )
         })
       }
@@ -148,17 +146,16 @@ const App = () => {
     <h3>Fighters</h3>
     <ul>
       {
-        zombieFighters.length==0?<p>No zombie fighters</p>:zombieFighters.map(fighter =>{
+        zombieFighters.length>0?zombieFighters.map(fighter =>{
           return (
-          <li key={fighter.id}>
-            <img src={fighter.img} alt="" />
-            <p>{fighter.name}</p>
-            <p>Price: {fighter.price}</p>
-            <p>Strength: {fighter.strength}</p>
-            <p>Agility: {fighter.agility}</p>
-            <button  onClick={()=>handleAddFighter(fighter)}>Add</button>
-          </li>)
-        })
+            <Fighters 
+            key={fighter.id} 
+            fighter={fighter}>
+              <button  onClick={()=>handleAddFighter(fighter)}>Add</button>
+            </Fighters>
+
+          )
+        }):<p>No zombie fighters</p>
       }
     </ul>
         
